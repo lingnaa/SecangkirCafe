@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Order — Secangkir Cafe &amp; Mart</title>
+  <meta name="description" content="Review your cart and place your Secangkir Cafe order for dine-in, takeaway or delivery.">
+  <link rel="icon" href="image/secangkir%20logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&family=Kaushan+Script&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Secangkir Cafe &amp; Mart — home">
+        <img src="image/secangkir%20logo.jpeg" alt="" width="48" height="48">
+        <span class="brand-text"><span class="brand-name">Secangkir</span><span class="brand-tag">Cafe &amp; Mart</span></span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Menu</a></li>
+          <li><a href="order.html" aria-current="page">Order</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="cart-link" href="order.html" aria-label="View cart"><span data-icon="cart"></span><span class="cart-count" hidden>0</span></a>
+      <button class="nav-toggle" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="Open menu"><span data-icon="menu"></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-banner">
+      <img class="page-banner-bg" src="image/expansion_20261127225433466.jpg" alt="">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Order</span></nav>
+        <span class="eyebrow">Checkout</span>
+        <h1>Your order</h1>
+        <p>Review your cart, tell us how you'd like it, and we'll get it ready.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <form id="orderForm" class="order-layout" novalidate>
+          <div>
+            <!-- Step 1: cart -->
+            <div class="panel">
+              <div class="panel-title">
+                <h2 id="cartHeading" tabindex="-1"><span class="step">1</span>Your cart</h2>
+                <a href="products.html">+ Add more items</a>
+              </div>
+              <ul class="cart-list" id="cartList"></ul>
+            </div>
+
+            <!-- Step 2: details -->
+            <div class="panel">
+              <div class="panel-title"><h2><span class="step">2</span>Your details</h2></div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="name">Full name</label>
+                  <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+                </div>
+                <div class="field">
+                  <label for="phone">Phone number</label>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="012-345 6789" required>
+                </div>
+                <div class="field full">
+                  <label for="email">Email <span class="opt">(optional)</span></label>
+                  <input id="email" name="email" type="email" autocomplete="email" maxlength="150">
+                </div>
+
+                <fieldset class="field full">
+                  <legend class="label">How would you like it?</legend>
+                  <div class="choice-group">
+                    <label class="choice"><input type="radio" name="order_type" value="dine-in" checked><span><span data-icon="utensils"></span>Dine-in</span></label>
+                    <label class="choice"><input type="radio" name="order_type" value="takeaway"><span><span data-icon="bag"></span>Takeaway</span></label>
+                    <label class="choice"><input type="radio" name="order_type" value="delivery"><span><span data-icon="truck"></span>Delivery</span></label>
+                  </div>
+                </fieldset>
+
+                <div class="field full" id="tableField">
+                  <label for="table_no">Table number</label>
+                  <input id="table_no" name="table_no" type="text" inputmode="numeric" maxlength="10" placeholder="e.g. 7">
+                  <p class="hint">You'll find it on the stand on your table.</p>
+                </div>
+                <div class="field full" id="addressField" hidden>
+                  <label for="address">Delivery address</label>
+                  <textarea id="address" name="address" rows="3" maxlength="255" autocomplete="street-address"></textarea>
+                  <p class="hint">A delivery fee of <span id="feeHint">RM 5.00</span> applies.</p>
+                </div>
+
+                <div class="field full">
+                  <label for="payment_method">Payment method</label>
+                  <select id="payment_method" name="payment_method" required>
+                    <option value="">Choose a payment method…</option>
+                    <option value="cash">Cash</option>
+                    <option value="online-banking">Online banking (FPX)</option>
+                    <option value="e-wallet">E-wallet (Touch 'n Go, GrabPay, Boost)</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="notes">Notes for the kitchen <span class="opt">(optional)</span></label>
+                  <textarea id="notes" name="notes" rows="3" maxlength="500" placeholder="Less sugar, no chilli, extra ice…"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary -->
+          <aside class="panel summary" aria-labelledby="summaryHeading">
+            <div class="panel-title">
+              <h2 id="summaryHeading">Order summary</h2>
+              <span class="hint" id="itemCount" style="margin: 0">0 items</span>
+            </div>
+            <dl class="summary-rows">
+              <div><dt>Subtotal</dt><dd id="subtotal">RM 0.00</dd></div>
+              <div id="feeRow" hidden><dt>Delivery fee</dt><dd id="deliveryFee">RM 0.00</dd></div>
+              <div class="total"><dt>Total</dt><dd id="total">RM 0.00</dd></div>
+            </dl>
+            <button type="submit" class="btn btn-primary btn-block" id="placeOrder">Place order</button>
+            <div class="alert" id="orderAlert" role="alert"></div>
+            <p class="secure"><span data-icon="lock"></span>Final prices are confirmed by the cafe.</p>
+          </aside>
+        </form>
+
+        <!-- Empty cart -->
+        <div class="panel" id="orderEmpty" hidden>
+          <div class="empty-cart">
+            <div class="icon"><span data-icon="cart"></span></div>
+            <h3>Your cart is empty</h3>
+            <p>Browse the menu and add something delicious.</p>
+            <a class="btn btn-primary" href="products.html">Browse the menu <span data-icon="arrow"></span></a>
+          </div>
+        </div>
+
+        <!-- Order placed -->
+        <div id="orderDone" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/order.js"></script>
+</body>
+</html>

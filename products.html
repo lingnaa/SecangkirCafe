@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu — Secangkir Cafe &amp; Mart</title>
+  <meta name="description" content="Browse the Secangkir Cafe menu: coffee, frappes, non-coffee drinks, nasi goreng, noodles, pasta, western, set meals, soups and snacks.">
+  <link rel="icon" href="image/secangkir%20logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&family=Kaushan+Script&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#menu">Skip to menu</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Secangkir Cafe &amp; Mart — home">
+        <img src="image/secangkir%20logo.jpeg" alt="" width="48" height="48">
+        <span class="brand-text"><span class="brand-name">Secangkir</span><span class="brand-tag">Cafe &amp; Mart</span></span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html" aria-current="page">Menu</a></li>
+          <li><a href="order.html">Order</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="cart-link" href="order.html" aria-label="View cart"><span data-icon="cart"></span><span class="cart-count" hidden>0</span></a>
+      <button class="nav-toggle" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="Open menu"><span data-icon="menu"></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-banner">
+      <img class="page-banner-bg" src="image/expansion_20261127225433466.jpg" alt="">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Menu</span></nav>
+        <span class="eyebrow">Our menu</span>
+        <h1>Made fresh, served with heart</h1>
+        <p>From espresso to nasi goreng: browse by category, search for a favourite, and add it to your order.</p>
+      </div>
+    </section>
+
+    <div class="menu-toolbar">
+      <div class="container">
+        <div class="chips" id="chips" role="toolbar" aria-label="Filter by category"></div>
+        <label class="search">
+          <span class="sr-only">Search the menu</span>
+          <span data-icon="search"></span>
+          <input type="search" id="search" placeholder="Search the menu…" autocomplete="off">
+        </label>
+      </div>
+    </div>
+
+    <!-- Filled from MySQL by js/products.js -->
+    <div class="container menu-wrap" id="menu" tabindex="-1"></div>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+  <div class="cart-bar" id="cartBar"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

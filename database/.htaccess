@@ -1,0 +1,2 @@
+# The SQL file is read by api/db.php; it should not be downloadable.
+Require all denied

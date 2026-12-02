@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Secangkir Cafe &amp; Mart</title>
+  <meta name="description" content="Get in touch with Secangkir Cafe & Mart: location, opening hours, phone, WhatsApp and email.">
+  <link rel="icon" href="image/secangkir%20logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&family=Kaushan+Script&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Secangkir Cafe &amp; Mart — home">
+        <img src="image/secangkir%20logo.jpeg" alt="" width="48" height="48">
+        <span class="brand-text"><span class="brand-name">Secangkir</span><span class="brand-tag">Cafe &amp; Mart</span></span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Menu</a></li>
+          <li><a href="order.html">Order</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="cart-link" href="order.html" aria-label="View cart"><span data-icon="cart"></span><span class="cart-count" hidden>0</span></a>
+      <button class="nav-toggle" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="Open menu"><span data-icon="menu"></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-banner">
+      <img class="page-banner-bg" src="image/expansion_20261127225433466.jpg" alt="">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span></nav>
+        <span class="eyebrow">Contact</span>
+        <h1>We'd love to hear from you</h1>
+        <p>Questions, feedback, group bookings or catering: send us a message and our team will get back to you.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-layout">
+        <!-- Filled from SITE in js/main.js -->
+        <div class="info-list" id="contactInfo"></div>
+
+        <div class="panel">
+          <div class="panel-title"><h2>Send us a message</h2></div>
+          <form id="contactForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="c-name">Full name</label>
+                <input id="c-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+              </div>
+              <div class="field">
+                <label for="c-email">Email</label>
+                <input id="c-email" name="email" type="email" autocomplete="email" maxlength="150" required>
+              </div>
+              <div class="field">
+                <label for="c-phone">Phone <span class="opt">(optional)</span></label>
+                <input id="c-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="012-345 6789">
+              </div>
+              <div class="field">
+                <label for="c-subject">Subject</label>
+                <select id="c-subject" name="subject" required>
+                  <option value="">Choose a subject…</option>
+                  <option>General enquiry</option>
+                  <option>Feedback</option>
+                  <option>Event / group booking</option>
+                  <option>Catering</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="c-message">Message</label>
+                <textarea id="c-message" name="message" rows="6" maxlength="2000" required></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" id="sendMessage" style="margin-top: 22px">Send message <span data-icon="arrow"></span></button>
+            <div class="alert" id="contactAlert" role="alert"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+  <div class="cart-bar" id="cartBar"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

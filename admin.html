@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin — Secangkir Cafe &amp; Mart</title>
+  <link rel="icon" href="image/secangkir%20logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&family=Kaushan+Script&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="admin-body">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="admin.html" aria-label="Secangkir admin">
+        <img src="image/secangkir%20logo.jpeg" alt="" width="48" height="48">
+        <span class="brand-text"><span class="brand-name">Secangkir</span><span class="brand-tag">Cafe &amp; Mart</span></span>
+        <span class="admin-tag">Admin</span>
+      </a>
+      <div class="admin-actions" id="adminActions" hidden>
+        <a class="btn btn-sm btn-outline" href="index.html" target="_blank" rel="noopener">View site</a>
+        <button type="button" class="btn btn-sm btn-dark" id="logoutBtn">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Login -->
+    <section class="login-wrap" id="loginView" hidden>
+      <div class="panel login-card">
+        <h1>Admin login</h1>
+        <p>Enter the admin password to manage orders, messages and the menu.</p>
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="loginBtn" style="margin-top: 18px">Log in</button>
+          <div class="alert" id="loginAlert" role="alert"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section class="admin-main" id="dashView" hidden>
+      <div class="container">
+        <div class="admin-head">
+          <h1>Dashboard</h1>
+          <div class="admin-head-actions">
+            <span class="hint" id="lastUpdated" aria-live="polite"></span>
+            <button type="button" class="btn btn-sm btn-outline" id="refreshBtn">Refresh</button>
+          </div>
+        </div>
+
+        <div class="stats" id="stats"></div>
+
+        <div class="tabs" role="tablist" aria-label="Admin sections">
+          <button type="button" class="tab" role="tab" id="tab-orders" data-tab="orders" aria-controls="panel-orders" aria-selected="true">Orders <span class="badge" id="badgeOrders" hidden></span></button>
+          <button type="button" class="tab" role="tab" id="tab-messages" data-tab="messages" aria-controls="panel-messages" aria-selected="false">Messages <span class="badge" id="badgeMessages" hidden></span></button>
+          <button type="button" class="tab" role="tab" id="tab-menu" data-tab="menu" aria-controls="panel-menu" aria-selected="false">Menu</button>
+        </div>
+
+        <div class="tab-panel" id="panel-orders" role="tabpanel" aria-labelledby="tab-orders">
+          <div class="chips" id="statusChips" role="toolbar" aria-label="Filter orders by status"></div>
+          <div class="list" id="ordersList"></div>
+        </div>
+
+        <div class="tab-panel" id="panel-messages" role="tabpanel" aria-labelledby="tab-messages" hidden>
+          <div class="list" id="messagesList"></div>
+        </div>
+
+        <div class="tab-panel" id="panel-menu" role="tabpanel" aria-labelledby="tab-menu" hidden>
+          <div class="menu-tools">
+            <label class="search">
+              <span class="sr-only">Search items</span>
+              <span data-icon="search"></span>
+              <input type="search" id="productSearch" placeholder="Search items…" autocomplete="off">
+            </label>
+            <p class="hint">Changes save automatically. Hidden items don't appear on the website.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="menu-table">
+              <thead>
+                <tr><th scope="col">Item</th><th scope="col">Price (RM)</th><th scope="col">On menu</th><th scope="col">Popular</th></tr>
+              </thead>
+              <tbody id="productRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

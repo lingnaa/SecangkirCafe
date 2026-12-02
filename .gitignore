@@ -1,0 +1,10 @@
+# Local settings (database login, admin password).
+# Copy api/config.example.php to api/config.php on each computer.
+api/config.php
+
+# OS / editor files
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
